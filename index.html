@@ -1,0 +1,655 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#210d29">
+
+<title>Le mystère de Chérie Pôta 💗</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink: #ff8fb8;
+    --light: #ffd6e7;
+    --purple: #a77aff;
+    --dark: #210d29;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 50% 20%, #612d63, transparent 50%),
+        linear-gradient(145deg, #160d25, #32132f, #190b25);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 15px;
+}
+
+/* ARRIERE PLAN */
+
+#stars {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .2; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1.5); }
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.screen {
+    display: none;
+    animation: fadeIn 1s ease;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ECRAN D'ACCUEIL */
+
+.small-title {
+    color: var(--pink);
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(45px, 11vw, 75px);
+    color: #ffc4df;
+    text-shadow: 0 0 25px #ff75b5;
+    margin-bottom: 15px;
+}
+
+.description {
+    color: #ead4ec;
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 15px auto 30px;
+    max-width: 430px;
+}
+
+button {
+    border: 1px solid #ffb6d2;
+    background: linear-gradient(120deg, #ff8fb8, #bd83ff);
+    color: #35112e;
+    padding: 14px 28px;
+    border-radius: 40px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 0 25px #ff8fb855;
+    transition: .3s;
+    margin: 10px;
+}
+
+button:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 0 35px #ff8fb899;
+}
+
+/* CADEAU */
+
+.gift-area {
+    perspective: 1000px;
+    height: 290px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 15px 0;
+}
+
+.gift {
+    position: relative;
+    width: 190px;
+    height: 150px;
+    margin-top: 45px;
+    cursor: pointer;
+    animation: floating 3s ease-in-out infinite;
+    filter: drop-shadow(0 15px 25px #ff68a966);
+}
+
+@keyframes floating {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.gift-body {
+    position: absolute;
+    width: 190px;
+    height: 120px;
+    bottom: 0;
+    background: linear-gradient(135deg, #fa579e, #a62e7d);
+    border-radius: 5px 5px 12px 12px;
+}
+
+.gift-body::before {
+    content: "";
+    position: absolute;
+    width: 35px;
+    height: 100%;
+    background: #ffe0ed;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.gift-lid {
+    position: absolute;
+    width: 215px;
+    height: 42px;
+    top: -5px;
+    left: -12px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #ff9ac3, #d94c91);
+    z-index: 3;
+    transition: transform 1.2s ease;
+    transform-origin: left bottom;
+}
+
+.gift-lid::after {
+    content: "";
+    position: absolute;
+    width: 35px;
+    height: 100%;
+    background: #ffe0ed;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.bow {
+    position: absolute;
+    top: -43px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+    font-size: 45px;
+}
+
+.gift.open .gift-lid {
+    transform: translate(-65px, -100px) rotate(-35deg);
+}
+
+.gift.open {
+    animation: none;
+}
+
+.gift.open .bow {
+    opacity: 0;
+    transition: .3s;
+}
+
+.tap {
+    color: #ffd6e7;
+    font-size: 13px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: .5; }
+}
+
+/* LETTRE */
+
+.letter {
+    background: linear-gradient(145deg, #fffaf4, #ffe5ef);
+    color: #71334d;
+    padding: clamp(22px, 5vw, 40px);
+    border-radius: 15px;
+    box-shadow: 0 15px 50px #0007;
+    margin: 20px auto;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+}
+
+.letter::before {
+    content: "♥";
+    position: absolute;
+    right: 15px;
+    top: 5px;
+    font-size: 70px;
+    color: #f7c7d9;
+    opacity: .35;
+}
+
+.letter h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 39px;
+    text-align: center;
+    color: #c34b80;
+    margin-bottom: 25px;
+}
+
+#typedText {
+    font-size: 14px;
+    line-height: 2;
+    white-space: pre-wrap;
+    position: relative;
+    z-index: 1;
+}
+
+.signature {
+    text-align: right;
+    font-family: 'Great Vibes', cursive;
+    font-size: 27px;
+    color: #c34b80;
+    margin-top: 25px;
+}
+
+/* SURPRISE FINALE */
+
+.final-heart {
+    font-size: 90px;
+    animation: heartbeat 1.2s infinite;
+    filter: drop-shadow(0 0 20px #ff79b4);
+    margin: 25px;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.final-text {
+    font-size: 15px;
+    line-height: 2;
+    color: #ffe0ee;
+    margin: 20px 0;
+}
+
+.final-name {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(45px, 10vw, 70px);
+    color: #ffb8d7;
+    text-shadow: 0 0 25px #ff75b5;
+}
+
+/* PARTICULES */
+
+.particle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 10;
+    animation: rise 4s linear forwards;
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width: 480px) {
+    .gift-area { height: 250px; }
+    .letter { padding: 22px; }
+    button { max-width: 95%; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<main class="container">
+
+    <!-- ECRAN 1 -->
+
+    <section class="screen active" id="screen1">
+
+        <p class="small-title">Une surprise mystérieuse</p>
+
+        <h1>Hey Chérie Pôta !</h1>
+
+        <p class="description">
+            Hmm... 👀<br>
+            Il paraît qu'une personne très spéciale
+            a reçu un petit cadeau aujourd'hui.<br><br>
+            Et devine quoi ? C'est toi ! 😂
+        </p>
+
+        <button onclick="goTo(2)">
+            Découvrir ma surprise 🎁
+        </button>
+
+    </section>
+
+
+    <!-- ECRAN 2 : CADEAU -->
+
+    <section class="screen" id="screen2">
+
+        <p class="small-title">Étape 01 — Le cadeau</p>
+
+        <h1>Pour toi !</h1>
+
+        <p class="description">
+            Mais attention...<br>
+            Tu ne peux pas savoir ce qu'il y a dedans
+            sans ouvrir la boîte. 😏
+        </p>
+
+        <div class="gift-area">
+
+            <div class="gift" id="gift" onclick="openGift()">
+
+                <div class="bow">🎀</div>
+
+                <div class="gift-body"></div>
+
+                <div class="gift-lid"></div>
+
+            </div>
+
+        </div>
+
+        <p class="tap" id="giftHint">
+            👆 Appuie sur la boîte pour l'ouvrir
+        </p>
+
+    </section>
+
+
+    <!-- ECRAN 3 : LETTRE -->
+
+    <section class="screen" id="screen3">
+
+        <p class="small-title">Étape 02 — Un petit message</p>
+
+        <div class="letter">
+
+            <h2>Chère Pôta... ❤️</h2>
+
+            <div id="typedText"></div>
+
+            <div class="signature">
+                Ton pote préféré 😎
+            </div>
+
+        </div>
+
+        <div style="text-align:center">
+            <button onclick="goTo(4)">
+                Et la surprise finale ? 👀
+            </button>
+        </div>
+
+    </section>
+
+
+    <!-- ECRAN 4 : FINAL -->
+
+    <section class="screen" id="screen4">
+
+        <p class="small-title">Mission accomplie !</p>
+
+        <div class="final-heart">💗</div>
+
+        <h1>Surprise !</h1>
+
+        <p class="final-text">
+            Voilà, c'était juste une petite pensée
+            pour une amie qui mérite de sourire. 😂<br><br>
+
+            Ne prends surtout pas la grosse tête
+            après cette magnifique attention ! 🤣
+        </p>
+
+        <div class="final-name">
+            Chérie Pôta
+        </div>
+
+        <p class="final-text">
+            Reste toujours aussi formidable.<br>
+            Et surtout, garde ce joli sourire ! ❤️
+        </p>
+
+        <button onclick="restart()">
+            Recommencer la surprise 🔄
+        </button>
+
+    </section>
+
+</main>
+
+
+<script>
+
+/* CREATION DES ETOILES */
+
+const stars = document.getElementById("stars");
+
+for(let i = 0; i < 65; i++){
+
+    const star = document.createElement("span");
+
+    star.className = "star";
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+
+    const size = Math.random() * 3 + 1;
+
+    star.style.width = size + "px";
+    star.style.height = size + "px";
+
+    star.style.animationDelay = Math.random() * 3 + "s";
+
+    stars.appendChild(star);
+}
+
+
+/* NAVIGATION ENTRE LES ECRANS */
+
+function goTo(number){
+
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById("screen" + number)
+        .classList.add("active");
+
+    if(number === 3){
+        startTyping();
+    }
+
+    if(number === 4){
+        celebration();
+    }
+
+}
+
+
+/* OUVERTURE DU CADEAU */
+
+let giftOpened = false;
+
+function openGift(){
+
+    if(giftOpened) return;
+
+    giftOpened = true;
+
+    const gift = document.getElementById("gift");
+
+    gift.classList.add("open");
+
+    document.getElementById("giftHint").textContent =
+        "Ohhh ! Le cadeau est ouvert ! ❤️";
+
+    celebration();
+
+    setTimeout(() => {
+        goTo(3);
+    }, 1700);
+
+}
+
+
+/* TEXTE DE LA LETTRE */
+
+const paragraphs = [
+
+    "Coucou Chérie Pôta ! 😂❤️\n\n",
+
+    "Alors comme ça, tu as décidé de découvrir mon petit cadeau ? J'espère au moins que tu es contente, parce que j'ai dû mobiliser tout mon génie pour préparer cette surprise ! 🤣\n\n",
+
+    "Bon, soyons sérieux deux petites secondes. Je voulais simplement t'envoyer quelque chose de différent, histoire de mettre un peu de sourire dans ta journée.\n\n",
+
+    "Même si on se taquine souvent, sache que je suis content de t'avoir comme amie. Les personnes avec qui on peut rire de tout et partager de bons moments méritent toujours une petite attention.\n\n",
+
+    "Alors prends soin de toi, continue de sourire et surtout reste cette personne formidable que tu es.\n\n",
+
+    "Et voilà ! C'était mon petit discours romantique du jour. Ne t'y habitue pas trop quand même ! 😂❤️"
+
+];
+
+let typingTimeout;
+
+function startTyping(){
+
+    clearTimeout(typingTimeout);
+
+    const output = document.getElementById("typedText");
+
+    output.textContent = "";
+
+    const fullText = paragraphs.join("");
+
+    let index = 0;
+
+    function type(){
+
+        if(index < fullText.length){
+
+            output.textContent += fullText.charAt(index);
+
+            index++;
+
+            typingTimeout = setTimeout(type, 32);
+
+        }
+
+    }
+
+    type();
+
+}
+
+
+/* PLUIE DE COEURS */
+
+function celebration(){
+
+    const symbols = ["❤️", "💕", "💗", "✨", "🌸", "💖"];
+
+    for(let i = 0; i < 35; i++){
+
+        setTimeout(() => {
+
+            const particle = document.createElement("div");
+
+            particle.className = "particle";
+
+            particle.textContent =
+                symbols[Math.floor(Math.random() * symbols.length)];
+
+            particle.style.left = Math.random() * 100 + "vw";
+
+            particle.style.bottom = "-30px";
+
+            particle.style.fontSize =
+                (15 + Math.random() * 25) + "px";
+
+            particle.style.animationDuration =
+                (3 + Math.random() * 3) + "s";
+
+            document.body.appendChild(particle);
+
+            setTimeout(() => particle.remove(), 6500);
+
+        }, i * 90);
+
+    }
+
+}
+
+
+/* RECOMMENCER */
+
+function restart(){
+
+    clearTimeout(typingTimeout);
+
+    giftOpened = false;
+
+    document.getElementById("gift").classList.remove("open");
+
+    document.getElementById("giftHint").textContent =
+        "👆 Appuie sur la boîte pour l'ouvrir";
+
+    document.getElementById("typedText").textContent = "";
+
+    goTo(1);
+
+}
+
+</script>
+
+</body>
+</html>
